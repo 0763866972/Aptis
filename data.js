@@ -231,6 +231,82 @@ window.APTIS_DATA = {
           vi: "Sự đồng nhất không phải lúc nào cũng có lợi"
         }
       ]
+    },
+    {
+      id: "q5-music",
+      title: "Đề 4: Music",
+      tag: "Reading Q5",
+      builtIn: true,
+      mnemonic: {
+        summary: "Mạch chuyện nối tiếp: (1) Vận động thể lực → (2) Tăng trí nhớ → (3) Mở rộng bạn bè → (4) Học kỷ luật & thói quen → (5) Bộc lộ cảm xúc mình → (6) Nhạy cảm với cảm xúc người khác → (7) Cảm giác hạnh phúc (well-being).",
+        steps: [
+          {
+            kw: "1. A physically...",
+            cue: "Hoạt động đòi hỏi thể lực",
+            tip: "Mở bài đi từ bên ngoài vào: chơi nhạc cụ là vận động tay chân, phối hợp thể chất."
+          },
+          {
+            kw: "2. A good way...",
+            cue: "Tăng cường trí nhớ",
+            tip: "Từ tay chân (1) lên tới não bộ: nhớ nốt nhạc, hợp âm giúp tăng trí nhớ."
+          },
+          {
+            kw: "3. A great opportunity...",
+            cue: "Mở rộng vòng tròn xã hội",
+            tip: "Chơi tốt (2) thì ra ngoài giao lưu, vào ban nhạc để kết bạn mới."
+          },
+          {
+            kw: "4. A way to learn...",
+            cue: "Học tính kỷ luật & thói quen",
+            tip: "Muốn chơi lâu dài thì phải rèn kỷ luật, tập đều đặn hằng ngày (câu 'A good way' ngắn ở 2, 'A way to learn...' dài ở 4)."
+          },
+          {
+            kw: "5. A creative outlet...",
+            cue: "Bộc lộ cảm xúc bản thân",
+            tip: "Có kỹ năng & kỷ luật (4) rồi mới tự do giải tỏa, bộc lộ cảm xúc của chính mình."
+          },
+          {
+            kw: "6. Enhanced sensitivity...",
+            cue: "Nhạy cảm với cảm xúc người khác",
+            tip: "Cặp 5→6 cùng nói cảm xúc: hiểu cảm xúc mình (5) trước, rồi mới thấu hiểu 'other people's feelings' (6)."
+          },
+          {
+            kw: "7. Develop a greater...",
+            cue: "Phát triển cảm giác hạnh phúc",
+            tip: "Kết bài trọn vẹn nhất: tất cả hội tụ thành sức khỏe tinh thần & hạnh phúc ('well-being')."
+          }
+        ]
+      },
+      headings: [
+        {
+          en: "A physically demanding activity",
+          vi: "Một hoạt động đòi hỏi thể lực"
+        },
+        {
+          en: "A good way to boost your memory",
+          vi: "Một cách tốt để tăng cường trí nhớ"
+        },
+        {
+          en: "A great opportunity to broaden your social circle",
+          vi: "Một cơ hội tuyệt vời để mở rộng vòng tròn xã hội"
+        },
+        {
+          en: "A way to learn discipline and the importance of routine",
+          vi: "Một cách học tính kỷ luật và tầm quan trọng của thói quen"
+        },
+        {
+          en: "A creative outlet for expressing emotions",
+          vi: "Một lối thoát sáng tạo để bộc lộ cảm xúc"
+        },
+        {
+          en: "Enhanced sensitivity to other people's feelings",
+          vi: "Nâng cao sự nhạy cảm với cảm xúc của người khác"
+        },
+        {
+          en: "Develop a greater sense of well-being",
+          vi: "Phát triển cảm giác hạnh phúc, khỏe mạnh hơn"
+        }
+      ]
     }
   ]
 };
