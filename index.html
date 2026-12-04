@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptis Practice — Reading Question 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">A</div>
+          <div>
+            <div class="brand-title">Aptis Practice</div>
+            <div class="brand-sub">Luyện theo từng Question</div>
+          </div>
+        </div>
+
+        <nav class="question-tabs" aria-label="Chọn câu Reading">
+          <button class="q-tab disabled" type="button" title="Sắp có">Q1</button>
+          <button class="q-tab disabled" type="button" title="Sắp có">Q2</button>
+          <button class="q-tab disabled" type="button" title="Sắp có">Q3</button>
+          <button class="q-tab disabled" type="button" title="Sắp có">Q4</button>
+          <button class="q-tab active" type="button" aria-current="page">
+            <span class="q-dot"></span> Reading Q5
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="themeToggle" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-layout">
+      <!-- Sidebar: Test List & Stats -->
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Danh sách đề Q5</h2>
+            <button id="openAddModalBtn" class="btn-small btn-primary" type="button">+ Thêm đề</button>
+          </div>
+          <div id="testList" class="test-list"></div>
+        </section>
+
+        <section class="panel stats-panel">
+          <div class="panel-header">
+            <h2>Thống kê luyện tập</h2>
+            <button id="resetStatsBtn" class="link-btn" type="button">Đặt lại</button>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-value" id="statAttempts">0</div>
+              <div class="stat-label">Lượt làm</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="statPerfect">0</div>
+              <div class="stat-label">Đúng 7/7</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="statStreak">0</div>
+              <div class="stat-label">Chuỗi 7/7</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel tips-panel">
+          <h3>Cách thao tác</h3>
+          <ul>
+            <li><strong>Bấm tiêu đề</strong> bên phải: bấm cái đầu vào <strong>số 1</strong>, cái tiếp theo vào <strong>số 2</strong>...</li>
+            <li><strong>Kéo thả</strong> các ô đã điền để đổi thứ tự tùy ý (hoặc dùng nút <strong>↑ / ↓</strong>).</li>
+            <li>Bấm nút <strong>✕</strong> ở từng ô (hoặc kéo ngược ra ngoài) để bỏ ra chọn lại.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Practice Workspace -->
+      <section class="workspace">
+        <div class="workspace-header">
+          <div>
+            <div class="eyebrow">READING • QUESTION 5 • HEADING ORDERING</div>
+            <h1 id="currentTestTitle">Đề 1: Mountain</h1>
+            <p class="subtitle">Bấm lần lượt các tiêu đề đã xáo trộn để xếp vào ô <strong>1 → 7</strong>, sau đó có thể <strong>kéo thả</strong> lại bất kỳ ô nào đã điền.</p>
+          </div>
+          <span class="pill-count" id="itemCountBadge">7 tiêu đề</span>
+        </div>
+
+        <!-- Result Banner -->
+        <div id="resultBanner" class="result-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Unified Mode: Click 1->7 + Drag & Drop Reorder -->
+        <div id="practiceGrid" class="pick-layout">
+          <div class="practice-card">
+            <div class="list-hint">
+              <span>Thứ tự của bạn <strong>(1 → 7)</strong> — kéo thả để đổi chỗ</span>
+              <div class="hint-actions">
+                <button id="clearSlotsBtn" class="link-btn" type="button">Xóa hết</button>
+                <span class="pill-count" id="pickProgressBadge">0 / 7</span>
+              </div>
+            </div>
+            <ol id="pickedSlots" class="picked-slots"></ol>
+          </div>
+
+          <div id="poolCard" class="practice-card">
+            <div class="list-hint">
+              <span>Tiêu đề đã xáo trộn — bấm để điền vào ô tiếp theo</span>
+            </div>
+            <div id="poolList" class="pool-list"></div>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+          <div class="action-group-left">
+            <button id="checkBtn" class="btn btn-primary" type="button">
+              ✓ Kiểm tra đáp án
+            </button>
+            <button id="shuffleBtn" class="btn btn-secondary" type="button">
+              ↻ Xáo trộn lại
+            </button>
+          </div>
+          <div class="action-group-right">
+            <button id="toggleViBtn" class="btn btn-ghost" type="button" aria-pressed="false">
+              🌐 Hiện dịch TV
+            </button>
+            <button id="showMnemonicBtn" class="btn btn-ghost" type="button" aria-pressed="false">
+              💡 Mẹo nhớ
+            </button>
+            <button id="showAnswerBtn" class="btn btn-ghost" type="button">
+              👁 Xem đáp án đúng
+            </button>
+          </div>
+        </div>
+
+        <!-- Mnemonic Drawer -->
+        <section id="mnemonicPanel" class="mnemonic-panel hidden">
+          <div class="answer-panel-header">
+            <h3>💡 Mẹo nhớ nhanh thứ tự 1 → 7</h3>
+            <button id="closeMnemonicBtn" class="link-btn" type="button">Ẩn đi</button>
+          </div>
+          <div id="mnemonicContent" class="mnemonic-content"></div>
+        </section>
+
+        <!-- Answer Reference Drawer -->
+        <section id="answerPanel" class="answer-panel hidden">
+          <div class="answer-panel-header">
+            <h3>Đáp án đúng (thứ tự 1 → 7)</h3>
+            <button id="closeAnswerBtn" class="link-btn" type="button">Ẩn đi</button>
+          </div>
+          <ol id="answerList" class="answer-list"></ol>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Add Custom Test -->
+  <div id="addModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="addModalTitle">Thêm đề Reading Q5 mới</h2>
+        <button id="closeAddModalBtn" class="icon-btn" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <form id="addTestForm" class="modal-body">
+        <div class="form-field">
+          <label for="newTestTitle">Tên đề</label>
+          <input id="newTestTitle" type="text" placeholder="Ví dụ: Đề 2: Music / Coffee..." required />
+        </div>
+        <div class="form-field">
+          <label for="newTestHeadings">Danh sách tiêu đề đúng thứ tự từ 1 đến 7 (mỗi dòng 1 tiêu đề)</label>
+          <textarea
+            id="newTestHeadings"
+            rows="8"
+            placeholder="Dòng 1: Tiêu đề số 1&#10;Dòng 2: Tiêu đề số 2&#10;Dòng 3: Tiêu đề số 3&#10;..."
+            required
+          ></textarea>
+          <div class="field-hint">Tự động bỏ số thứ tự đầu dòng nếu bạn dán dạng "1. Tiêu đề...". Có thể thêm nghĩa tiếng Việt sau dấu <code>|</code> (ví dụ: <code>A wrong priority | Một sự ưu tiên sai lầm</code>).</div>
+        </div>
+        <div id="addFormError" class="form-error hidden"></div>
+        <div class="modal-footer">
+          <button id="cancelAddModalBtn" class="btn btn-ghost" type="button">Hủy</button>
+          <button class="btn btn-primary" type="submit">Lưu & Luyện ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
