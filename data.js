@@ -10,7 +10,7 @@ window.APTIS_DATA = {
       tag: "Reading Q5",
       builtIn: true,
       mnemonic: {
-        summary: "Mạch chuyện nối tiếp: (1) Đổi cách nhìn về núi → (2) Thấy leo đỉnh là thành tựu → (3) Đem khoe thành tựu → (4) Thành ưu tiên sai → (5) Lộ sự thật đáng lo → (6) Sửa bằng phát triển bền vững → (7) Tìm lại sự gắn bó với thiên nhiên.",
+        summary: "Mạch chuyện nối tiếp: (1) Đổi cách nhìn về núi → (2) Thấy leo đỉnh là thành tựu → (3) Đem khoe thành tựu → (4) Sinh ra ưu tiên sai → (5) Từ cái sai lộ ra sự thật đáng lo → (6) Sửa bằng bền vững → (7) Gắn bó với thiên nhiên.",
         steps: [
           {
             kw: "1. Our changing...",
@@ -29,13 +29,13 @@ window.APTIS_DATA = {
           },
           {
             kw: "4. A wrong...",
-            cue: "Ưu tiên sai lầm",
-            tip: "Mải khoe (3) nên đặt sai ưu tiên: chỉ lo chụp ảnh check-in thay vì tận hưởng hành trình."
+            cue: "Ưu tiên sai (chỉ lo lên đỉnh check-in)",
+            tip: "Vì mải khoe (3) nên đặt sai ưu tiên: chỉ chăm chăm lên đỉnh để khoe chứ không còn yêu việc leo núi."
           },
           {
             kw: "5. A disturbing...",
-            cue: "Sự thật đáng lo ngại",
-            tip: "Ưu tiên sai (4) dẫn đến sự thật đáng lo: hàng trăm người xếp hàng chen chúc trên đỉnh núi."
+            cue: "Hậu quả lộ ra sự thật đáng lo",
+            tip: "Chính vì ưu tiên sai (4) nên mới phơi bày sự thật đáng lo: người leo thiếu chuẩn bị, kẹt cứng mệt mỏi, mất chất leo núi."
           },
           {
             kw: "6. A new...",

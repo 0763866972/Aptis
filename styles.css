@@ -826,18 +826,21 @@ button, input, textarea {
 }
 
 .pool-item:disabled {
-  opacity: 0.38;
   cursor: not-allowed;
 }
 
+.pool-item:disabled .pool-item-text {
+  opacity: 0.38;
+}
+
 .pool-item-tag {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  border: 1px solid var(--primary-border);
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
   flex-shrink: 0;
 }
 
