@@ -360,12 +360,6 @@
       li.appendChild(posBadge);
 
       if (item) {
-        const handle = document.createElement("div");
-        handle.className = "drag-handle";
-        handle.title = "Kéo thả để đổi vị trí";
-        handle.textContent = "⋮⋮";
-        li.appendChild(handle);
-
         const content = document.createElement("div");
         content.className = "heading-content";
 
@@ -392,45 +386,10 @@
         }
         li.appendChild(content);
 
-        const controls = document.createElement("div");
-        controls.className = "row-controls";
-
-        const upBtn = document.createElement("button");
-        upBtn.type = "button";
-        upBtn.className = "move-btn";
-        upBtn.title = "Đưa lên trên";
-        upBtn.textContent = "↑";
-        upBtn.disabled = index === 0;
-        upBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          moveSlotAdjacent(index, index - 1);
-        });
-
-        const downBtn = document.createElement("button");
-        downBtn.type = "button";
-        downBtn.className = "move-btn";
-        downBtn.title = "Đưa xuống dưới";
-        downBtn.textContent = "↓";
-        downBtn.disabled = index === pickedOrder.length - 1;
-        downBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          moveSlotAdjacent(index, index + 1);
-        });
-
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.className = "move-btn remove-btn";
-        removeBtn.title = "Bỏ ra khỏi ô số " + (index + 1);
-        removeBtn.textContent = "✕";
-        removeBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
+        // Click filled slot to remove it back to the pool
+        li.addEventListener("click", () => {
           removeSlot(index);
         });
-
-        controls.appendChild(upBtn);
-        controls.appendChild(downBtn);
-        controls.appendChild(removeBtn);
-        li.appendChild(controls);
 
         // Drag start/end for filled slot
         li.addEventListener("dragstart", (e) => {
@@ -446,18 +405,6 @@
           pickedSlotsEl.querySelectorAll(".drag-over").forEach((el) => el.classList.remove("drag-over"));
           poolCardEl.classList.remove("pool-drop-active");
         });
-      } else {
-        const content = document.createElement("div");
-        content.className = "heading-content";
-
-        const placeholder = document.createElement("div");
-        placeholder.className = "pick-slot-placeholder";
-        placeholder.textContent =
-          index === nextEmptyIdx
-            ? `← Bấm tiêu đề bên phải để cho vào số ${index + 1}`
-            : `Ô trống số ${index + 1} (hoặc kéo thả vào đây)`;
-        content.appendChild(placeholder);
-        li.appendChild(content);
       }
 
       // Every slot (empty or filled) is a drop target

@@ -10,42 +10,42 @@ window.APTIS_DATA = {
       tag: "Reading Q5",
       builtIn: true,
       mnemonic: {
-        summary: "Mẹo câu chuyện: Đổi cách nhìn về núi (1) → thấy leo đỉnh là thành tựu (2) → đạt xong đem khoe (3) → khoe quá thành ưu tiên sai (4) → lộ ra sự thật đáng lo (5) → sửa bằng bền vững (6) → mới gắn bó thân mật với thiên nhiên (7).",
+        summary: "Mạch chuyện nối tiếp: (1) Đổi cách nhìn về núi → (2) Thấy leo đỉnh là thành tựu → (3) Đem khoe thành tựu → (4) Thành ưu tiên sai → (5) Lộ sự thật đáng lo → (6) Sửa bằng phát triển bền vững → (7) Tìm lại sự gắn bó với thiên nhiên.",
         steps: [
           {
-            kw: "Changing",
-            cue: "Đổi góc nhìn",
-            tip: "Mở bài luôn giới thiệu chủ đề ('mountain') và sự thay đổi theo thời gian ('changing')."
+            kw: "1. Our changing...",
+            cue: "Thay đổi cách nhìn về núi",
+            tip: "Mở đầu câu chuyện: xưa leo núi để ngắm cảnh, nay coi việc lên đỉnh là mục tiêu chinh phục."
           },
           {
-            kw: "Achievement",
-            cue: "Đạt thành tựu",
-            tip: "Phải đạt được trước rồi mới khoe ở câu 3. Nhớ mẹo: câu 2 'achievement' (ít) đứng trước câu 3."
+            kw: "2. A sense...",
+            cue: "Cảm giác thành tựu",
+            tip: "Từ cách nhìn mới (1) → leo lên đỉnh mang lại cảm giác tự hào, thành tựu cá nhân."
           },
           {
-            kw: "Publicising",
-            cue: "Khoe thành tựu",
-            tip: "Sau khi đạt thành tựu thì 'Publicising' (công khai/khoe). Có 'achievements' (số nhiều) đi sau câu 2."
+            kw: "3. Publicising...",
+            cue: "Khoe thành tựu lên mạng",
+            tip: "Có thành tựu (2) xong → chụp ảnh tự sướng công khai khoe thành tích với mọi người."
           },
           {
-            kw: "Wrong",
-            cue: "Ưu tiên sai",
-            tip: "Vì mải khoe ở câu 3 nên sinh ra mặt trái đầu tiên: đặt mục tiêu sai lầm ('wrong priority')."
+            kw: "4. A wrong...",
+            cue: "Ưu tiên sai lầm",
+            tip: "Mải khoe (3) nên đặt sai ưu tiên: chỉ lo chụp ảnh check-in thay vì tận hưởng hành trình."
           },
           {
-            kw: "Disturbing",
-            cue: "Lộ điều đáng lo",
-            tip: "Từ cái 'sai' (4) dẫn đến hậu quả 'đáng lo' (5) khi sự thật được phơi bày ('revelation')."
+            kw: "5. A disturbing...",
+            cue: "Sự thật đáng lo ngại",
+            tip: "Ưu tiên sai (4) dẫn đến sự thật đáng lo: hàng trăm người xếp hàng chen chúc trên đỉnh núi."
           },
           {
-            kw: "Sustainability",
-            cue: "Hướng bền vững",
-            tip: "Có vấn đề đáng lo (5) thì đoạn gần cuối luôn đưa giải pháp mới ('A new focus...')."
+            kw: "6. A new...",
+            cue: "Tập trung vào tính bền vững",
+            tip: "Trước cảnh đáng lo (5) → phải tìm giải pháp mới: bảo vệ môi trường và leo núi bền vững."
           },
           {
-            kw: "Intimate",
-            cue: "Gắn bó mật thiết",
-            tip: "Kết bài luôn tích cực, nhẹ nhàng: quay lại mối quan hệ gắn bó với thiên nhiên."
+            kw: "7. An intimate...",
+            cue: "Mối quan hệ gắn bó với thiên nhiên",
+            tip: "Kết bài đẹp: bỏ thói quen phô trương để quay về mối quan hệ gắn bó, bình yên với thiên nhiên."
           }
         ]
       },

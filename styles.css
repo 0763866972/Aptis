@@ -76,6 +76,7 @@ html, body {
   color: var(--text);
   font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -481,6 +482,8 @@ button, input, textarea {
   border-radius: var(--radius-lg);
   padding: 18px;
   box-shadow: var(--shadow-md);
+  min-width: 0;
+  width: 100%;
 }
 
 .list-hint {
@@ -605,6 +608,7 @@ button, input, textarea {
 }
 
 .heading-content {
+  flex: 1;
   min-width: 0;
 }
 
@@ -612,7 +616,8 @@ button, input, textarea {
   font-size: 15.5px;
   font-weight: 600;
   color: var(--text);
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .heading-feedback {
@@ -679,10 +684,9 @@ button, input, textarea {
 }
 
 .pick-slot {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
+  display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 10px 12px;
   border-radius: var(--radius-md);
   border: 1.5px dashed var(--border-strong);
@@ -704,7 +708,6 @@ button, input, textarea {
 }
 
 .pick-slot.filled {
-  grid-template-columns: 34px 18px minmax(0, 1fr) auto;
   border-style: solid;
   border-color: var(--border-strong);
   background: var(--surface-muted);
@@ -1030,7 +1033,7 @@ button, input, textarea {
 
 .mnemonic-step-row {
   display: grid;
-  grid-template-columns: 28px 135px minmax(0, 1fr);
+  grid-template-columns: 28px 150px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
   padding: 10px 12px;
@@ -1185,8 +1188,14 @@ button, input, textarea {
 
 /* Responsive */
 @media (max-width: 920px) {
+  .topbar {
+    position: static;
+  }
+
   .main-layout {
     grid-template-columns: 1fr;
+    padding: 16px 12px 48px;
+    gap: 16px;
   }
 
   .pick-layout {
@@ -1196,7 +1205,9 @@ button, input, textarea {
 
 @media (max-width: 640px) {
   .topbar-inner {
+    padding: 10px 12px;
     flex-wrap: wrap;
+    gap: 10px;
   }
 
   .question-tabs {
@@ -1206,18 +1217,30 @@ button, input, textarea {
     overflow-x: auto;
   }
 
-  .heading-row {
-    grid-template-columns: 30px minmax(0, 1fr) auto;
-    gap: 8px;
-    padding: 11px 10px;
+  .q-tab {
+    padding: 6px 8px;
+    font-size: 12px;
   }
 
-  .drag-handle {
-    display: none;
+  .workspace-header {
+    padding: 16px 14px;
+  }
+
+  .workspace-header h1 {
+    font-size: 20px;
+  }
+
+  .practice-card {
+    padding: 14px 12px;
   }
 
   .heading-text {
+    font-size: 14.5px;
+  }
+
+  .pool-item {
     font-size: 14px;
+    padding: 12px;
   }
 }
 
