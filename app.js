@@ -1,6 +1,5 @@
 (() => {
-  const STORAGE_CUSTOM_TESTS = "aptis_reading_q5_custom_tests_v1";
-  const STORAGE_STATS = "aptis_reading_q5_stats_v1";
+  const STORAGE_DONE_TESTS = "aptis_reading_q5_done_tests_v1";
   const STORAGE_THEME = "aptis_theme_v2";
 
   // State
@@ -16,7 +15,7 @@
   // dragPayload: { source: "slot", slotIndex } | { source: "pool", itemId }
   let dragPayload = null;
 
-  let stats = loadStats();
+  let doneTests = loadDoneTests();
 
   // DOM Elements
   const testListEl = document.getElementById("testList");
@@ -41,63 +40,27 @@
   const answerList = document.getElementById("answerList");
   const closeAnswerBtn = document.getElementById("closeAnswerBtn");
 
-  const statAttemptsEl = document.getElementById("statAttempts");
-  const statPerfectEl = document.getElementById("statPerfect");
-  const statStreakEl = document.getElementById("statStreak");
-  const resetStatsBtn = document.getElementById("resetStatsBtn");
-
-  const openAddModalBtn = document.getElementById("openAddModalBtn");
-  const addModalBackdrop = document.getElementById("addModalBackdrop");
-  const closeAddModalBtn = document.getElementById("closeAddModalBtn");
-  const cancelAddModalBtn = document.getElementById("cancelAddModalBtn");
-  const addTestForm = document.getElementById("addTestForm");
-  const newTestTitleInput = document.getElementById("newTestTitle");
-  const newTestHeadingsInput = document.getElementById("newTestHeadings");
-  const addFormError = document.getElementById("addFormError");
+  const shuffleTestsBtn = document.getElementById("shuffleTestsBtn");
+  const resetDoneBtn = document.getElementById("resetDoneBtn");
 
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
 
   // --- Utilities ---
-  function loadCustomTests() {
+
+  function loadDoneTests() {
     try {
-      const raw = localStorage.getItem(STORAGE_CUSTOM_TESTS);
-      if (!raw) return [];
+      const raw = localStorage.getItem(STORAGE_DONE_TESTS);
+      if (!raw) return new Set();
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
     } catch {
-      return [];
+      return new Set();
     }
   }
 
-  function saveCustomTests(customTests) {
-    localStorage.setItem(STORAGE_CUSTOM_TESTS, JSON.stringify(customTests));
-  }
-
-  function loadStats() {
-    try {
-      const raw = localStorage.getItem(STORAGE_STATS);
-      if (!raw) return { attempts: 0, perfect: 0, streak: 0 };
-      const parsed = JSON.parse(raw);
-      return {
-        attempts: Number(parsed.attempts) || 0,
-        perfect: Number(parsed.perfect) || 0,
-        streak: Number(parsed.streak) || 0
-      };
-    } catch {
-      return { attempts: 0, perfect: 0, streak: 0 };
-    }
-  }
-
-  function saveStats() {
-    localStorage.setItem(STORAGE_STATS, JSON.stringify(stats));
-    renderStats();
-  }
-
-  function renderStats() {
-    statAttemptsEl.textContent = stats.attempts;
-    statPerfectEl.textContent = stats.perfect;
-    statStreakEl.textContent = stats.streak;
+  function saveDoneTests() {
+    localStorage.setItem(STORAGE_DONE_TESTS, JSON.stringify([...doneTests]));
   }
 
   // Fisher-Yates shuffle guaranteed not to match 1..N when length > 1
@@ -125,9 +88,26 @@
   }
 
   function refreshAllTests() {
-    const builtIn = (window.APTIS_DATA && window.APTIS_DATA.readingQ5) || [];
-    const custom = loadCustomTests();
-    allTests = [...builtIn, ...custom];
+    const source = (window.APTIS_DATA && window.APTIS_DATA.readingQ5) || [];
+    allTests = [...source];
+  }
+
+  function shuffleTestList() {
+    if (allTests.length <= 1) return;
+    const prevOrder = allTests.map((t) => t.id).join(",");
+    let attempts = 0;
+    do {
+      for (let i = allTests.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allTests[i], allTests[j]] = [allTests[j], allTests[i]];
+      }
+      attempts++;
+    } while (
+      attempts < 15 &&
+      allTests.map((t) => t.id).join(",") === prevOrder
+    );
+
+    selectTest(allTests[0].id);
   }
 
   // --- Theme ---
@@ -217,23 +197,18 @@
 
       const meta = document.createElement("div");
       meta.className = "test-item-meta";
-      meta.textContent = `${test.headings.length} tiêu đề${test.builtIn ? "" : " • Tự thêm"}`;
+      meta.textContent = `${test.headings.length} tiêu đề`;
 
       info.appendChild(title);
       info.appendChild(meta);
       btn.appendChild(info);
 
-      if (!test.builtIn) {
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "delete-test-btn";
-        delBtn.title = "Xóa đề này";
-        delBtn.textContent = "✕";
-        delBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          deleteCustomTest(test.id);
-        });
-        btn.appendChild(delBtn);
+      if (doneTests.has(test.id)) {
+        const tick = document.createElement("span");
+        tick.className = "test-done-badge";
+        tick.title = "Đã làm đề này";
+        tick.textContent = "✓";
+        btn.appendChild(tick);
       }
 
       btn.addEventListener("click", () => selectTest(test.id));
@@ -246,17 +221,6 @@
 
       testListEl.appendChild(btn);
     });
-  }
-
-  function deleteCustomTest(testId) {
-    const custom = loadCustomTests().filter((t) => t.id !== testId);
-    saveCustomTests(custom);
-    refreshAllTests();
-    if (currentTestId === testId && allTests.length > 0) {
-      selectTest(allTests[0].id);
-    } else {
-      renderTestList();
-    }
   }
 
   // --- Slot Reordering Helpers ---
@@ -544,15 +508,12 @@
 
     checkedState = { results, score, total };
 
-    // Update stats
-    stats.attempts += 1;
-    if (score === total) {
-      stats.perfect += 1;
-      stats.streak += 1;
-    } else {
-      stats.streak = 0;
+    // Mark current test as completed
+    if (currentTestId) {
+      doneTests.add(currentTestId);
+      saveDoneTests();
+      renderTestList();
     }
-    saveStats();
 
     let bannerClass = "low";
     let message = "";
@@ -654,73 +615,6 @@
     });
   }
 
-  // --- Modal: Add Custom Test ---
-  function openAddModal() {
-    addFormError.classList.add("hidden");
-    addTestForm.reset();
-    addModalBackdrop.classList.remove("hidden");
-    newTestTitleInput.focus();
-  }
-
-  function closeAddModal() {
-    addModalBackdrop.classList.add("hidden");
-  }
-
-  function handleAddTestSubmit(e) {
-    e.preventDefault();
-    const title = newTestTitleInput.value.trim();
-    const rawLines = newTestHeadingsInput.value
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .map((line) => line.replace(/^\d+[\.\)\-:]\s*/, "").trim())
-      .filter(Boolean)
-      .map((line) => {
-        const parts = line.split("|");
-        if (parts.length >= 2) {
-          return {
-            en: parts[0].trim(),
-            vi: parts.slice(1).join("|").trim()
-          };
-        }
-        return { en: line, vi: "" };
-      })
-      .filter((item) => item.en);
-
-    if (!title) {
-      showFormError("Vui lòng nhập tên đề.");
-      return;
-    }
-    if (rawLines.length < 2) {
-      showFormError("Vui lòng nhập ít nhất 2 dòng tiêu đề (chuẩn Reading Q5 là 7 dòng).");
-      return;
-    }
-    if (rawLines.length > 15) {
-      showFormError("Tối đa 15 tiêu đề cho mỗi đề.");
-      return;
-    }
-
-    const newTest = {
-      id: "custom-" + Date.now(),
-      title,
-      tag: "Reading Q5",
-      builtIn: false,
-      headings: rawLines
-    };
-
-    const custom = loadCustomTests();
-    custom.push(newTest);
-    saveCustomTests(custom);
-    refreshAllTests();
-    closeAddModal();
-    selectTest(newTest.id);
-  }
-
-  function showFormError(msg) {
-    addFormError.textContent = msg;
-    addFormError.classList.remove("hidden");
-  }
-
   // --- Event Listeners ---
   checkBtn.addEventListener("click", checkAnswer);
   shuffleBtn.addEventListener("click", startRound);
@@ -754,34 +648,22 @@
     answerPanel.classList.add("hidden");
   });
 
-  resetStatsBtn.addEventListener("click", () => {
-    stats = { attempts: 0, perfect: 0, streak: 0 };
-    saveStats();
-  });
+  shuffleTestsBtn.addEventListener("click", shuffleTestList);
 
-  openAddModalBtn.addEventListener("click", openAddModal);
-  closeAddModalBtn.addEventListener("click", closeAddModal);
-  cancelAddModalBtn.addEventListener("click", closeAddModal);
-  addModalBackdrop.addEventListener("click", (e) => {
-    if (e.target === addModalBackdrop) closeAddModal();
+  resetDoneBtn.addEventListener("click", () => {
+    doneTests.clear();
+    saveDoneTests();
+    renderTestList();
   });
-  addTestForm.addEventListener("submit", handleAddTestSubmit);
 
   themeToggle.addEventListener("click", () => {
     const current = document.documentElement.getAttribute("data-theme") || "dark";
     applyTheme(current === "dark" ? "light" : "dark");
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !addModalBackdrop.classList.contains("hidden")) {
-      closeAddModal();
-    }
-  });
-
   // --- Init ---
   initTheme();
   refreshAllTests();
-  renderStats();
   if (allTests.length > 0) {
     selectTest(allTests[0].id);
   }

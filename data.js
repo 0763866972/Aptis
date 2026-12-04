@@ -79,6 +79,82 @@ window.APTIS_DATA = {
           vi: "Một mối quan hệ gắn bó mật thiết"
         }
       ]
+    },
+    {
+      id: "q5-four-day-week",
+      title: "Đề 2: Four-day week",
+      tag: "Reading Q5",
+      builtIn: true,
+      mnemonic: {
+        summary: "Mạch chuyện nối tiếp: (1) Lối làm việc cũ lỗi thời → (2) Lợi ích cho nhân viên → (3) Thiệt hại tài chính cho công ty → (4) Thách thức bất ngờ cho nhân viên → (5) Khó đổi thói quen cũ → (6) Bất công cho một số người → (7) Tìm giải pháp thay thế.",
+        steps: [
+          {
+            kw: "1. A way of life...",
+            cue: "Lối sống/làm việc nay đã lỗi thời",
+            tip: "Mở bài: đặt vấn đề lịch làm việc 5 ngày truyền thống đã 'outdated' (lỗi thời)."
+          },
+          {
+            kw: "2. Benefits...",
+            cue: "Lợi ích cho nhân viên",
+            tip: "Đổi sang 4 ngày thì nhắc mặt tốt trước: 'Benefits for employees' (lợi ích nhân viên)."
+          },
+          {
+            kw: "3. Undesirable...",
+            cue: "Hệ quả tài chính không mong muốn",
+            tip: "Xong mặt tốt (2) thì lật sang mặt trái về tiền bạc cho công ty ('finalcial consequences')."
+          },
+          {
+            kw: "4. Unforeseen...",
+            cue: "Thách thức bất ngờ cho nhân viên",
+            tip: "Sau tiền của công ty (3), quay lại mặt trái cho chính nhân viên ('challenges for employees' — đối lập câu 2)."
+          },
+          {
+            kw: "5. Difficult...",
+            cue: "Khó thay đổi thói quen cũ",
+            tip: "Ngoài hại tiền (3) và áp lực (4), muốn đổi cả hệ thống xã hội cũng rất 'Difficult' (khó đổi thói quen cũ)."
+          },
+          {
+            kw: "6. Unfair...",
+            cue: "Không công bằng cho một số người",
+            tip: "Tiếp nối cái khó (5): áp dụng đại trà sẽ 'Unfair' (bất công cho ngành y tế, giáo dục, doanh nghiệp nhỏ)."
+          },
+          {
+            kw: "7. Alternative...",
+            cue: "Các giải pháp thay thế đáng cân nhắc",
+            tip: "Kết bài luôn đưa lối ra: thay vì ép 4 ngày, hãy chọn 'Alternative solutions' (làm việc linh hoạt, từ xa...)."
+          }
+        ]
+      },
+      headings: [
+        {
+          en: "A way of life now outdated",
+          vi: "Một lối sống/làm việc nay đã lỗi thời"
+        },
+        {
+          en: "Benefits for employees",
+          vi: "Những lợi ích cho nhân viên"
+        },
+        {
+          en: "Undesirable finalcial consequences",
+          vi: "Những hệ quả tài chính không mong muốn"
+        },
+        {
+          en: "Unforeseen challenges for employees",
+          vi: "Những thách thức bất ngờ cho nhân viên"
+        },
+        {
+          en: "Difficult to change old habits",
+          vi: "Khó thay đổi các thói quen cũ"
+        },
+        {
+          en: "Unfair for some people",
+          vi: "Không công bằng đối với một số người"
+        },
+        {
+          en: "Alternative solutions worth considering",
+          vi: "Các giải pháp thay thế đáng cân nhắc"
+        }
+      ]
     }
   ]
 };

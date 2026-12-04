@@ -300,14 +300,21 @@ button, input, textarea {
   opacity: 0.85;
 }
 
-.delete-test-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-soft);
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  cursor: default;
+.shuffle-tests-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.test-done-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--success);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
   display: grid;
   place-items: center;
   flex-shrink: 0;

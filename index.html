@@ -45,35 +45,15 @@
 
     <!-- Main Layout -->
     <main class="main-layout">
-      <!-- Sidebar: Test List & Stats -->
+      <!-- Sidebar: Test List -->
       <aside class="sidebar">
         <section class="panel">
           <div class="panel-header">
             <h2>Danh sách đề Q5</h2>
-            <button id="openAddModalBtn" class="btn-small btn-primary" type="button">+ Thêm đề</button>
+            <button id="resetDoneBtn" class="link-btn" type="button" title="Xóa hết dấu tick đã làm">Xóa tick</button>
           </div>
           <div id="testList" class="test-list"></div>
-        </section>
-
-        <section class="panel stats-panel">
-          <div class="panel-header">
-            <h2>Thống kê luyện tập</h2>
-            <button id="resetStatsBtn" class="link-btn" type="button">Đặt lại</button>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-value" id="statAttempts">0</div>
-              <div class="stat-label">Lượt làm</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-value" id="statPerfect">0</div>
-              <div class="stat-label">Đúng 7/7</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-value" id="statStreak">0</div>
-              <div class="stat-label">Chuỗi 7/7</div>
-            </div>
-          </div>
+          <button id="shuffleTestsBtn" class="btn btn-secondary shuffle-tests-btn" type="button" title="Xáo trộn thứ tự các đề">↻ Xáo trộn đề</button>
         </section>
       </aside>
 
@@ -154,37 +134,6 @@
         </section>
       </section>
     </main>
-  </div>
-
-  <!-- Modal: Add Custom Test -->
-  <div id="addModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="addModalTitle">Thêm đề Reading Q5 mới</h2>
-        <button id="closeAddModalBtn" class="icon-btn" type="button" aria-label="Đóng">✕</button>
-      </div>
-      <form id="addTestForm" class="modal-body">
-        <div class="form-field">
-          <label for="newTestTitle">Tên đề</label>
-          <input id="newTestTitle" type="text" placeholder="Ví dụ: Đề 2: Music / Coffee..." required />
-        </div>
-        <div class="form-field">
-          <label for="newTestHeadings">Danh sách tiêu đề đúng thứ tự từ 1 đến 7 (mỗi dòng 1 tiêu đề)</label>
-          <textarea
-            id="newTestHeadings"
-            rows="8"
-            placeholder="Dòng 1: Tiêu đề số 1&#10;Dòng 2: Tiêu đề số 2&#10;Dòng 3: Tiêu đề số 3&#10;..."
-            required
-          ></textarea>
-          <div class="field-hint">Tự động bỏ số thứ tự đầu dòng nếu bạn dán dạng "1. Tiêu đề...". Có thể thêm nghĩa tiếng Việt sau dấu <code>|</code> (ví dụ: <code>A wrong priority | Một sự ưu tiên sai lầm</code>).</div>
-        </div>
-        <div id="addFormError" class="form-error hidden"></div>
-        <div class="modal-footer">
-          <button id="cancelAddModalBtn" class="btn btn-ghost" type="button">Hủy</button>
-          <button class="btn btn-primary" type="submit">Lưu & Luyện ngay</button>
-        </div>
-      </form>
-    </div>
   </div>
 
   <script src="data.js"></script>
