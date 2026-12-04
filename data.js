@@ -155,6 +155,82 @@ window.APTIS_DATA = {
           vi: "Các giải pháp thay thế đáng cân nhắc"
         }
       ]
+    },
+    {
+      id: "q5-women-mathematicians",
+      title: "Đề 3: Women Mathematicians",
+      tag: "Reading Q5",
+      builtIn: true,
+      mnemonic: {
+        summary: "Mạch chuyện nối tiếp: (1) Giới tính làm mờ thành tựu → (2) Ghi nhận nữ tiên phong → (3) Nam giới được vinh danh bất công → (4) Nữ vẫn bền bỉ sự nghiệp dài chứng minh năng lực → (5) Nhãn dán 'nữ thiên tài' làm lệch góc nhìn → (6) Nỗ lực cân bằng giới → (7) Đồng nhất một giới không có lợi.",
+        steps: [
+          {
+            kw: "1. Gender obscures...",
+            cue: "Giới tính làm lu mờ thành tựu",
+            tip: "Mở bài: nói thẳng vấn đề cốt lõi — truyền thông soi chuyện phụ nữ hơn là thành tựu toán học."
+          },
+          {
+            kw: "2. Acknowledging...",
+            cue: "Ghi nhận nữ tiên phong",
+            tip: "Từ hiện tại (1) quay về quá khứ để 'ghi nhận' (Acknowledging) người phụ nữ mở đường đầu tiên."
+          },
+          {
+            kw: "3. Men unfairly...",
+            cue: "Nam giới được công nhận bất công",
+            tip: "Sau câu chuyện tiên phong (2) là cảnh bất công: nữ thi điểm cao nhất nhưng danh hiệu lại trao cho nam."
+          },
+          {
+            kw: "4. A long career...",
+            cue: "Sự nghiệp dài chứng minh năng lực",
+            tip: "Dù bị bất công (3), phụ nữ vẫn kiên trì suốt 'sự nghiệp dài' (60 năm) để chứng minh tài năng."
+          },
+          {
+            kw: "5. Labels can...",
+            cue: "Nhãn dán làm đổi góc nhìn",
+            tip: "Dù giỏi như (4), khi bị gắn nhãn 'nữ thiên tài' lại vô tình khiến người ta nghĩ nữ giỏi toán là hiếm."
+          },
+          {
+            kw: "6. Attempting to...",
+            cue: "Nỗ lực tạo cân bằng giới",
+            tip: "Nhận ra định kiến (5) nên các tổ chức bắt đầu 'nỗ lực' (Attempting) đưa nữ vào danh sách giải thưởng."
+          },
+          {
+            kw: "7. Uniformity is...",
+            cue: "Sự đồng nhất không phải lúc nào cũng tốt",
+            tip: "Kết bài tổng kết: để toàn nam ('Uniformity' - đồng nhất) sẽ mất đi ý tưởng sáng tạo đa dạng."
+          }
+        ]
+      },
+      headings: [
+        {
+          en: "Gender obscures achievements",
+          vi: "Giới tính làm lu mờ thành tựu"
+        },
+        {
+          en: "Acknowledging achievement of pioneering woman",
+          vi: "Ghi nhận thành tựu của người phụ nữ tiên phong"
+        },
+        {
+          en: "Men unfairly credited",
+          vi: "Nam giới được công nhận một cách bất công"
+        },
+        {
+          en: "A long career showing exceptional ability",
+          vi: "Sự nghiệp dài lâu thể hiện năng lực xuất chúng"
+        },
+        {
+          en: "Labels can change perspective",
+          vi: "Nhãn dán có thể làm thay đổi góc nhìn"
+        },
+        {
+          en: "Attempting to create a gender balance",
+          vi: "Nỗ lực tạo ra sự cân bằng giới"
+        },
+        {
+          en: "Uniformity is not always beneficial",
+          vi: "Sự đồng nhất không phải lúc nào cũng có lợi"
+        }
+      ]
     }
   ]
 };

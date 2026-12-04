@@ -1232,6 +1232,20 @@ button, input, textarea {
     padding: 14px;
   }
 
+  .panel-header h2,
+  .link-btn {
+    white-space: nowrap;
+  }
+
+  .test-item {
+    padding: 11px 12px;
+  }
+
+  .result-banner {
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+
   .workspace-header {
     padding: 16px 14px;
     gap: 10px;

@@ -372,9 +372,83 @@
         li.appendChild(content);
 
         // Click filled slot to remove it back to the pool
+        let suppressClick = false;
         li.addEventListener("click", () => {
+          if (suppressClick) {
+            suppressClick = false;
+            return;
+          }
           removeSlot(index);
         });
+
+        // Touch drag-and-drop support for mobile (hold ~180ms then drag)
+        let holdTimer = null;
+        let touchDragging = false;
+        let startX = 0;
+        let startY = 0;
+
+        li.addEventListener("touchstart", (e) => {
+          if (e.touches.length !== 1) return;
+          const t = e.touches[0];
+          startX = t.clientX;
+          startY = t.clientY;
+          touchDragging = false;
+          holdTimer = setTimeout(() => {
+            touchDragging = true;
+            li.classList.add("dragging");
+          }, 180);
+        }, { passive: true });
+
+        li.addEventListener("touchmove", (e) => {
+          if (e.touches.length !== 1) return;
+          const t = e.touches[0];
+
+          if (!touchDragging) {
+            if (Math.hypot(t.clientX - startX, t.clientY - startY) > 10) {
+              clearTimeout(holdTimer);
+            }
+            return;
+          }
+
+          e.preventDefault();
+          pickedSlotsEl.querySelectorAll(".drag-over").forEach((el) => el.classList.remove("drag-over"));
+          poolCardEl.classList.remove("pool-drop-active");
+
+          const under = document.elementFromPoint(t.clientX, t.clientY);
+          const targetSlot = under && under.closest(".pick-slot");
+          if (targetSlot && Number(targetSlot.dataset.index) !== index) {
+            targetSlot.classList.add("drag-over");
+          } else if (under && under.closest("#poolCard")) {
+            poolCardEl.classList.add("pool-drop-active");
+          }
+        }, { passive: false });
+
+        function endTouchDrag(e) {
+          clearTimeout(holdTimer);
+          if (!touchDragging) return;
+          touchDragging = false;
+          suppressClick = true;
+
+          li.classList.remove("dragging");
+          pickedSlotsEl.querySelectorAll(".drag-over").forEach((el) => el.classList.remove("drag-over"));
+          poolCardEl.classList.remove("pool-drop-active");
+
+          const t = e.changedTouches && e.changedTouches[0];
+          if (!t) return;
+          const under = document.elementFromPoint(t.clientX, t.clientY);
+          const targetSlot = under && under.closest(".pick-slot");
+          if (targetSlot) {
+            const targetIdx = Number(targetSlot.dataset.index);
+            if (!Number.isNaN(targetIdx) && targetIdx !== index) {
+              dropSlotOntoSlot(index, targetIdx);
+            }
+          } else if (under && under.closest("#poolCard")) {
+            removeSlot(index);
+          }
+        }
+
+        li.addEventListener("touchend", endTouchDrag);
+        li.addEventListener("touchcancel", endTouchDrag);
 
         // Drag start/end for filled slot
         li.addEventListener("dragstart", (e) => {
