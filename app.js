@@ -51,16 +51,23 @@
   function loadDoneTests() {
     try {
       const raw = localStorage.getItem(STORAGE_DONE_TESTS);
-      if (!raw) return new Set();
+      if (!raw) return {};
       const parsed = JSON.parse(raw);
-      return new Set(Array.isArray(parsed) ? parsed : []);
+      if (Array.isArray(parsed)) {
+        const migrated = {};
+        parsed.forEach((id) => {
+          migrated[id] = "pass";
+        });
+        return migrated;
+      }
+      return parsed && typeof parsed === "object" ? parsed : {};
     } catch {
-      return new Set();
+      return {};
     }
   }
 
   function saveDoneTests() {
-    localStorage.setItem(STORAGE_DONE_TESTS, JSON.stringify([...doneTests]));
+    localStorage.setItem(STORAGE_DONE_TESTS, JSON.stringify(doneTests));
   }
 
   // Fisher-Yates shuffle guaranteed not to match 1..N when length > 1
@@ -167,10 +174,19 @@
     renderPractice();
   }
 
+  function clearCurrentTestStatus() {
+    if (currentTestId && doneTests[currentTestId]) {
+      delete doneTests[currentTestId];
+      saveDoneTests();
+      renderTestList();
+    }
+  }
+
   function clearSlotsOnly() {
     pickedOrder = new Array(pickedOrder.length).fill(null);
     checkedState = null;
     hideResult();
+    clearCurrentTestStatus();
     renderPractice();
   }
 
@@ -203,12 +219,13 @@
       info.appendChild(meta);
       btn.appendChild(info);
 
-      if (doneTests.has(test.id)) {
-        const tick = document.createElement("span");
-        tick.className = "test-done-badge";
-        tick.title = "Đã làm đề này";
-        tick.textContent = "✓";
-        btn.appendChild(tick);
+      const status = doneTests[test.id];
+      if (status === "pass" || status === "fail") {
+        const badge = document.createElement("span");
+        badge.className = `test-done-badge ${status === "pass" ? "is-pass" : "is-fail"}`;
+        badge.title = status === "pass" ? "Đã làm đúng hết" : "Làm chưa đúng hết";
+        badge.textContent = status === "pass" ? "✓" : "✕";
+        btn.appendChild(badge);
       }
 
       btn.addEventListener("click", () => selectTest(test.id));
@@ -229,6 +246,7 @@
     [pickedOrder[fromIdx], pickedOrder[toIdx]] = [pickedOrder[toIdx], pickedOrder[fromIdx]];
     checkedState = null;
     hideResult();
+    clearCurrentTestStatus();
     renderPractice();
   }
 
@@ -265,6 +283,7 @@
 
     checkedState = null;
     hideResult();
+    clearCurrentTestStatus();
     renderPractice();
   }
 
@@ -283,6 +302,7 @@
     pickedOrder[targetSlotIdx] = item;
     checkedState = null;
     hideResult();
+    clearCurrentTestStatus();
     renderPractice();
   }
 
@@ -290,6 +310,7 @@
     pickedOrder[slotIdx] = null;
     checkedState = null;
     hideResult();
+    clearCurrentTestStatus();
     renderPractice();
   }
 
@@ -493,6 +514,7 @@
   // --- Check Answer ---
   function checkAnswer() {
     if (pickedOrder.some((slot) => slot === null)) {
+      clearCurrentTestStatus();
       resultBanner.className = "result-banner partial";
       resultBanner.textContent =
         "Bạn hãy bấm chọn đủ tất cả các tiêu đề vào ô từ 1 đến " +
@@ -508,9 +530,9 @@
 
     checkedState = { results, score, total };
 
-    // Mark current test as completed
+    // Mark current test status: pass (all correct) or fail (any wrong)
     if (currentTestId) {
-      doneTests.add(currentTestId);
+      doneTests[currentTestId] = score === total ? "pass" : "fail";
       saveDoneTests();
       renderTestList();
     }
@@ -617,7 +639,10 @@
 
   // --- Event Listeners ---
   checkBtn.addEventListener("click", checkAnswer);
-  shuffleBtn.addEventListener("click", startRound);
+  shuffleBtn.addEventListener("click", () => {
+    clearCurrentTestStatus();
+    startRound();
+  });
   clearSlotsBtn.addEventListener("click", clearSlotsOnly);
 
   toggleViBtn.addEventListener("click", () => {
@@ -651,7 +676,7 @@
   shuffleTestsBtn.addEventListener("click", shuffleTestList);
 
   resetDoneBtn.addEventListener("click", () => {
-    doneTests.clear();
+    doneTests = {};
     saveDoneTests();
     renderTestList();
   });

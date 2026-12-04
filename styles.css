@@ -320,6 +320,10 @@ button, input, textarea {
   flex-shrink: 0;
 }
 
+.test-done-badge.is-fail {
+  background: var(--danger);
+}
+
 .delete-test-btn:hover {
   background: var(--danger-bg);
   color: var(--danger);
@@ -1092,14 +1096,6 @@ button, input, textarea {
   line-height: 1.45;
 }
 
-@media (max-width: 600px) {
-  .mnemonic-step-row {
-    grid-template-columns: 26px 115px minmax(0, 1fr);
-    gap: 8px;
-    padding: 7px 10px;
-  }
-}
-
 /* Modal */
 .modal-backdrop {
   position: fixed;
@@ -1232,16 +1228,37 @@ button, input, textarea {
     font-size: 12px;
   }
 
+  .panel {
+    padding: 14px;
+  }
+
   .workspace-header {
     padding: 16px 14px;
+    gap: 10px;
   }
 
   .workspace-header h1 {
     font-size: 20px;
   }
 
+  .subtitle {
+    font-size: 13px;
+  }
+
   .practice-card {
     padding: 14px 12px;
+  }
+
+  .list-hint {
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    gap: 8px;
+  }
+
+  .pick-slot {
+    padding: 10px;
+    gap: 10px;
+    min-height: 50px;
   }
 
   .heading-text {
@@ -1251,6 +1268,51 @@ button, input, textarea {
   .pool-item {
     font-size: 14px;
     padding: 12px;
+  }
+
+  .action-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .action-group-left,
+  .action-group-right {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .action-group-left .btn,
+  .action-group-right .btn {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .mnemonic-panel,
+  .answer-panel {
+    padding: 14px;
+  }
+
+  .mnemonic-step-row {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 4px 10px;
+    padding: 10px;
+  }
+
+  .mnemonic-num {
+    grid-row: 1 / span 2;
+    margin-top: 2px;
+  }
+
+  .mnemonic-kw {
+    grid-column: 2;
+    padding-top: 0;
+    font-size: 13.5px;
+  }
+
+  .mnemonic-text-wrap {
+    grid-column: 2;
   }
 }
 
