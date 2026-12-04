@@ -633,47 +633,56 @@
     if (!m) {
       const empty = document.createElement("div");
       empty.className = "pick-slot-placeholder";
-      empty.textContent = "Đề này chưa có mẹo nhớ sẵn. Bạn có thể tự ghép câu chuyện từ 7 từ khóa chính!";
+      empty.textContent = "Đề này chưa có mẹo nhớ sẵn.";
       mnemonicContent.appendChild(empty);
       return;
     }
 
-    if (m.story) {
-      const storyEl = document.createElement("div");
-      storyEl.className = "mnemonic-story";
-      storyEl.textContent = "📖 Câu chuyện 7 nhịp: " + m.story;
-      mnemonicContent.appendChild(storyEl);
+    if (m.summary) {
+      const summaryEl = document.createElement("div");
+      summaryEl.className = "mnemonic-summary";
+      summaryEl.textContent = m.summary;
+      mnemonicContent.appendChild(summaryEl);
     }
 
-    if (m.keywords) {
-      const kwEl = document.createElement("div");
-      kwEl.className = "mnemonic-keywords";
-      kwEl.textContent = "🔑 Từ khóa liếc nhanh: " + m.keywords;
-      mnemonicContent.appendChild(kwEl);
-    }
+    if (Array.isArray(m.steps) && m.steps.length > 0) {
+      const list = document.createElement("ol");
+      list.className = "mnemonic-steps";
 
-    if (Array.isArray(m.groups) && m.groups.length > 0) {
-      const grid = document.createElement("div");
-      grid.className = "mnemonic-groups";
+      m.steps.forEach((step, idx) => {
+        const li = document.createElement("li");
+        li.className = "mnemonic-step-row";
 
-      m.groups.forEach((g) => {
-        const card = document.createElement("div");
-        card.className = "mnemonic-group-card";
+        const num = document.createElement("span");
+        num.className = "mnemonic-num";
+        num.textContent = idx + 1;
 
-        const title = document.createElement("div");
-        title.className = "mnemonic-group-title";
-        title.textContent = g.label;
+        const kw = document.createElement("span");
+        kw.className = "mnemonic-kw";
+        kw.textContent = step.kw;
 
-        const detail = document.createElement("div");
-        detail.className = "mnemonic-group-detail";
-        detail.textContent = g.detail;
+        const textWrap = document.createElement("div");
+        textWrap.className = "mnemonic-text-wrap";
 
-        card.appendChild(title);
-        card.appendChild(detail);
-        grid.appendChild(card);
+        const cue = document.createElement("div");
+        cue.className = "mnemonic-cue";
+        cue.textContent = step.cue;
+        textWrap.appendChild(cue);
+
+        if (step.tip) {
+          const tip = document.createElement("div");
+          tip.className = "mnemonic-tip";
+          tip.textContent = "💡 " + step.tip;
+          textWrap.appendChild(tip);
+        }
+
+        li.appendChild(num);
+        li.appendChild(kw);
+        li.appendChild(textWrap);
+        list.appendChild(li);
       });
 
-      mnemonicContent.appendChild(grid);
+      mnemonicContent.appendChild(list);
     }
   }
 

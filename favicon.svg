@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="55%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+    <linearGradient id="accent" x1="20" y1="36" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a5f3fc" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" />
+  <!-- Stylized A / Peak -->
+  <path d="M32 14L15.5 49H23.2L26.8 40.8H37.2L40.8 49H48.5L32 14ZM29.4 34.4L32 28.2L34.6 34.4H29.4Z" fill="#ffffff" />
+  <!-- Checkmark / Spark accent bar -->
+  <path d="M24.5 41.2L30 46.2L45.5 31.5" stroke="url(#accent)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

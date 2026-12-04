@@ -117,13 +117,17 @@ button, input, textarea {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
-  color: #fff;
-  font-weight: 800;
-  font-size: 18px;
+  overflow: hidden;
   display: grid;
   place-items: center;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  flex-shrink: 0;
+}
+
+.brand-badge img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .brand-title {
@@ -155,7 +159,7 @@ button, input, textarea {
   font-weight: 600;
   padding: 6px 12px;
   border-radius: 8px;
-  cursor: pointer;
+  cursor: default;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -187,7 +191,7 @@ button, input, textarea {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  cursor: pointer;
+  cursor: default;
   display: grid;
   place-items: center;
   font-size: 16px;
@@ -254,7 +258,7 @@ button, input, textarea {
   color: var(--text);
   border-radius: var(--radius-md);
   padding: 10px 12px;
-  cursor: pointer;
+  cursor: default;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -302,7 +306,7 @@ button, input, textarea {
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  cursor: pointer;
+  cursor: default;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -417,7 +421,7 @@ button, input, textarea {
   font-weight: 600;
   padding: 8px 14px;
   border-radius: 8px;
-  cursor: pointer;
+  cursor: default;
   transition: all 0.15s ease;
 }
 
@@ -526,7 +530,7 @@ button, input, textarea {
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
   background: var(--surface-muted);
-  cursor: grab;
+  cursor: default;
   user-select: none;
   transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
@@ -539,7 +543,7 @@ button, input, textarea {
 
 .heading-row.dragging {
   opacity: 0.45;
-  cursor: grabbing;
+  cursor: default;
   border-style: dashed;
   border-color: var(--primary);
 }
@@ -597,7 +601,7 @@ button, input, textarea {
   font-size: 16px;
   letter-spacing: -2px;
   text-align: center;
-  cursor: grab;
+  cursor: default;
 }
 
 .heading-content {
@@ -640,7 +644,7 @@ button, input, textarea {
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 700;
-  cursor: pointer;
+  cursor: default;
   display: grid;
   place-items: center;
   transition: all 0.12s ease;
@@ -704,7 +708,7 @@ button, input, textarea {
   border-style: solid;
   border-color: var(--border-strong);
   background: var(--surface-muted);
-  cursor: grab;
+  cursor: default;
 }
 
 .pick-slot.filled:hover {
@@ -715,7 +719,7 @@ button, input, textarea {
 
 .pick-slot.dragging {
   opacity: 0.4;
-  cursor: grabbing;
+  cursor: default;
   border-style: dashed;
   border-color: var(--primary);
 }
@@ -799,7 +803,7 @@ button, input, textarea {
   color: var(--text);
   font-size: 14.5px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: default;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -857,7 +861,7 @@ button, input, textarea {
   padding: 11px 18px;
   font-size: 14px;
   font-weight: 700;
-  cursor: pointer;
+  cursor: default;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -871,7 +875,7 @@ button, input, textarea {
   padding: 5px 10px;
   font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
+  cursor: default;
 }
 
 .btn-primary {
@@ -912,7 +916,7 @@ button, input, textarea {
   color: var(--primary);
   font-size: 12.5px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: default;
   padding: 2px 4px;
 }
 
@@ -1005,56 +1009,81 @@ button, input, textarea {
   gap: 12px;
 }
 
-.mnemonic-story {
+.mnemonic-summary {
   background: var(--warning-bg);
   border: 1px solid var(--warning-border);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
-  font-size: 14.5px;
+  padding: 10px 14px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text);
-  line-height: 1.6;
 }
 
-.mnemonic-keywords {
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--primary);
+.mnemonic-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.mnemonic-groups {
+.mnemonic-step-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.mnemonic-group-card {
+  grid-template-columns: 28px 135px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
   background: var(--surface-muted);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 11px 12px;
 }
 
-.mnemonic-group-title {
+.mnemonic-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning);
   font-size: 12.5px;
   font-weight: 800;
-  color: var(--warning);
-  margin-bottom: 4px;
+  display: grid;
+  place-items: center;
 }
 
-.mnemonic-group-detail {
+.mnemonic-kw {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+  padding-top: 2px;
+}
+
+.mnemonic-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mnemonic-cue {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mnemonic-tip {
   font-size: 12.5px;
+  font-weight: 500;
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
-@media (max-width: 760px) {
-  .mnemonic-groups {
-    grid-template-columns: 1fr;
+@media (max-width: 600px) {
+  .mnemonic-step-row {
+    grid-template-columns: 26px 115px minmax(0, 1fr);
+    gap: 8px;
+    padding: 7px 10px;
   }
 }
 

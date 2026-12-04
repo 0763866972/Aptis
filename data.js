@@ -10,20 +10,42 @@ window.APTIS_DATA = {
       tag: "Reading Q5",
       builtIn: true,
       mnemonic: {
-        story: "Đổi góc nhìn (1) → Đạt thành tựu (2) → Khoe thành tựu (3) → Ưu tiên sai (4) → Lộ sự thật đáng lo (5) → Tập trung bền vững (6) → Gắn bó thân mật (7).",
-        keywords: "Changing (1) → Achievement (2) → Publicising (3) → Wrong (4) → Disturbing (5) → Sustainability (6) → Intimate (7)",
-        groups: [
+        summary: "Mẹo câu chuyện: Đổi cách nhìn về núi (1) → thấy leo đỉnh là thành tựu (2) → đạt xong đem khoe (3) → khoe quá thành ưu tiên sai (4) → lộ ra sự thật đáng lo (5) → sửa bằng bền vững (6) → mới gắn bó thân mật với thiên nhiên (7).",
+        steps: [
           {
-            label: "Cụm 1–2–3 (Leo & Khoe)",
-            detail: "Đổi nhận thức về núi (1: Changing) → thấy leo đỉnh là thành tựu (2: A sense of achievement) → đạt xong liền khoe lên mạng (3: Publicising one's achievements). Mẹo: câu 2 'achievement' (ít) luôn đứng trước câu 3 'Publicising... achievements' (nhiều)."
+            kw: "Changing",
+            cue: "Đổi góc nhìn",
+            tip: "Mở bài luôn giới thiệu chủ đề ('mountain') và sự thay đổi theo thời gian ('changing')."
           },
           {
-            label: "Cụm 4–5 (Mặt trái)",
-            detail: "Khoe quá thành đặt ưu tiên sai (4: A wrong priority) → để lộ sự thật đáng lo ngại (5: A disturbing revelation). Mẹo: 'sai' (wrong) trước rồi mới 'đáng lo' (disturbing)."
+            kw: "Achievement",
+            cue: "Đạt thành tựu",
+            tip: "Phải đạt được trước rồi mới khoe ở câu 3. Nhớ mẹo: câu 2 'achievement' (ít) đứng trước câu 3."
           },
           {
-            label: "Cụm 6–7 (Giải pháp & Kết đẹp)",
-            detail: "Phải hướng tới bền vững (6: Sustainability) → để tìm lại mối quan hệ gắn bó với thiên nhiên (7: An intimate relationship). Mẹo: kết bài luôn ấm áp = intimate."
+            kw: "Publicising",
+            cue: "Khoe thành tựu",
+            tip: "Sau khi đạt thành tựu thì 'Publicising' (công khai/khoe). Có 'achievements' (số nhiều) đi sau câu 2."
+          },
+          {
+            kw: "Wrong",
+            cue: "Ưu tiên sai",
+            tip: "Vì mải khoe ở câu 3 nên sinh ra mặt trái đầu tiên: đặt mục tiêu sai lầm ('wrong priority')."
+          },
+          {
+            kw: "Disturbing",
+            cue: "Lộ điều đáng lo",
+            tip: "Từ cái 'sai' (4) dẫn đến hậu quả 'đáng lo' (5) khi sự thật được phơi bày ('revelation')."
+          },
+          {
+            kw: "Sustainability",
+            cue: "Hướng bền vững",
+            tip: "Có vấn đề đáng lo (5) thì đoạn gần cuối luôn đưa giải pháp mới ('A new focus...')."
+          },
+          {
+            kw: "Intimate",
+            cue: "Gắn bó mật thiết",
+            tip: "Kết bài luôn tích cực, nhẹ nhàng: quay lại mối quan hệ gắn bó với thiên nhiên."
           }
         ]
       },
