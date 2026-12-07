@@ -41,7 +41,17 @@
   const closeAnswerBtn = document.getElementById("closeAnswerBtn");
 
   const shuffleTestsBtn = document.getElementById("shuffleTestsBtn");
+  const selectAllReadBtn = document.getElementById("selectAllReadBtn");
+  const readTestChipsEl = document.getElementById("readTestChips");
+  const readModeSelect = document.getElementById("readModeSelect");
+  const readRateSelect = document.getElementById("readRateSelect");
+  const handsFreeBtn = document.getElementById("handsFreeBtn");
+  const repeatOneBtn = document.getElementById("repeatOneBtn");
+  const nextReadTestBtn = document.getElementById("nextReadTestBtn");
+  const handsFreeStatusEl = document.getElementById("handsFreeStatus");
   const resetDoneBtn = document.getElementById("resetDoneBtn");
+
+  let selectedReadTestIds = new Set();
 
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
@@ -237,6 +247,45 @@
       });
 
       testListEl.appendChild(btn);
+    });
+
+    syncReadTestChips();
+  }
+
+  function syncReadTestChips() {
+    if (!readTestChipsEl || allTests.length === 0) return;
+
+    // Default to selecting all tests on first render
+    if (selectedReadTestIds.size === 0) {
+      allTests.forEach((t) => selectedReadTestIds.add(t.id));
+    }
+
+    readTestChipsEl.innerHTML = "";
+    allTests.forEach((test, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      const isSelected = selectedReadTestIds.has(test.id);
+      chip.className = `read-chip ${isSelected ? "active" : ""}`;
+      chip.textContent = String(idx + 1);
+      chip.title = test.title;
+      chip.setAttribute("aria-pressed", String(isSelected));
+
+      chip.addEventListener("click", () => {
+        if (selectedReadTestIds.has(test.id)) {
+          // Keep at least 1 test selected
+          if (selectedReadTestIds.size <= 1) return;
+          selectedReadTestIds.delete(test.id);
+        } else {
+          selectedReadTestIds.add(test.id);
+        }
+        syncReadTestChips();
+        if (handsFreeActive) {
+          stopHandsFree();
+          toggleHandsFree();
+        }
+      });
+
+      readTestChipsEl.appendChild(chip);
     });
   }
 
@@ -711,6 +760,473 @@
     });
   }
 
+  // --- Hands-Free Speech Reading (Single Audio for iOS Safari Lock-Screen + MediaSession) ---
+  let handsFreeActive = false;
+  let handsFreeRunId = 0;
+  let handsFreeTimer = null;
+  let handsFreeKeepAlive = null;
+  let activeUtterance = null;
+  let currentQueueIdx = 0;
+  let repeatOneMode = false;
+  let lastTTSCallTime = 0;
+
+  // Single persistent Audio element unlocked in user gesture (required for iOS Safari lock-screen playback)
+  const bgAudio = new Audio();
+  bgAudio.playsInline = true;
+  bgAudio.preload = "auto";
+  const silentWavCache = new Map();
+
+  function createSilentWavDataUri(durationMs) {
+    const key = Math.max(80, Math.round(durationMs / 50) * 50);
+    if (silentWavCache.has(key)) return silentWavCache.get(key);
+
+    const sampleRate = 8000;
+    const dataSize = Math.max(640, Math.floor((sampleRate * key) / 1000));
+    const buffer = new ArrayBuffer(44 + dataSize);
+    const view = new DataView(buffer);
+
+    const writeStr = (offset, str) => {
+      for (let i = 0; i < str.length; i++) {
+        view.setUint8(offset + i, str.charCodeAt(i));
+      }
+    };
+
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + dataSize, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true); // PCM chunk size
+    view.setUint16(20, 1, true); // PCM format
+    view.setUint16(22, 1, true); // Mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate, true); // Byte rate
+    view.setUint16(32, 1, true); // Block align
+    view.setUint16(34, 8, true); // 8-bit unsigned PCM
+    writeStr(36, "data");
+    view.setUint32(40, dataSize, true);
+
+    const bytes = new Uint8Array(buffer);
+    bytes.fill(0x80, 44); // 0x80 = silence in 8-bit unsigned PCM
+
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    const uri = "data:audio/wav;base64," + btoa(binary);
+    silentWavCache.set(key, uri);
+    return uri;
+  }
+
+  function updateMediaSession(title, subtitle) {
+    if (!("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: title || "Aptis Reading Q5",
+        artist: subtitle || "Đọc rảnh tay",
+        album: "Aptis Practice"
+      });
+      navigator.mediaSession.playbackState = handsFreeActive ? "playing" : "paused";
+    } catch {
+      // ignore on unsupported browsers
+    }
+  }
+
+  function setupMediaSessionHandlers() {
+    if (!("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.setActionHandler("play", () => {
+        if (!handsFreeActive) startHandsFree(currentQueueIdx);
+      });
+      navigator.mediaSession.setActionHandler("pause", () => {
+        if (handsFreeActive) stopHandsFree();
+      });
+      navigator.mediaSession.setActionHandler("stop", () => {
+        if (handsFreeActive) stopHandsFree();
+      });
+      navigator.mediaSession.setActionHandler("nexttrack", () => {
+        nextHandsFreeTest();
+      });
+    } catch {
+      // ignore unsupported action handlers
+    }
+  }
+
+  function ensureVoicesLoaded() {
+    return new Promise((resolve) => {
+      if (!("speechSynthesis" in window)) {
+        resolve([]);
+        return;
+      }
+      const existing = window.speechSynthesis.getVoices();
+      if (existing && existing.length > 0) {
+        resolve(existing);
+        return;
+      }
+      let resolved = false;
+      const finish = () => {
+        if (resolved) return;
+        resolved = true;
+        resolve(window.speechSynthesis.getVoices() || []);
+      };
+      window.speechSynthesis.addEventListener("voiceschanged", finish, { once: true });
+      setTimeout(finish, 800);
+    });
+  }
+
+  function pickFallbackVoice(langPrefix) {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const targetPrefix = (langPrefix || "en").toLowerCase();
+    const matching = voices.filter(
+      (v) => v.lang && v.lang.toLowerCase().startsWith(targetPrefix)
+    );
+    if (matching.length === 0) return null;
+
+    const preferred = matching.find(
+      (v) =>
+        v.name &&
+        (v.name.includes("Google") ||
+          v.name.includes("Natural") ||
+          v.name.includes("Microsoft Mark") ||
+          v.name.includes("Samantha"))
+    );
+    return preferred || matching[0];
+  }
+
+  function stopActiveAudio() {
+    try {
+      bgAudio.onended = null;
+      bgAudio.onerror = null;
+      bgAudio.pause();
+    } catch {
+      // ignore
+    }
+  }
+
+  function playSrcOnBgAudio(src, rate, safetyMs, runId) {
+    return new Promise((resolve) => {
+      if (!handsFreeActive || runId !== handsFreeRunId) {
+        resolve("stopped");
+        return;
+      }
+
+      bgAudio.onended = null;
+      bgAudio.onerror = null;
+
+      let finished = false;
+      const safetyTimer = setTimeout(() => {
+        if (finished) return;
+        finished = true;
+        bgAudio.onended = null;
+        bgAudio.onerror = null;
+        resolve("error");
+      }, safetyMs);
+
+      const done = (status) => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(safetyTimer);
+        bgAudio.onended = null;
+        bgAudio.onerror = null;
+        resolve(status);
+      };
+
+      bgAudio.onended = () => done("ok");
+      bgAudio.onerror = () => done("error");
+      bgAudio.src = src;
+      bgAudio.playbackRate = rate;
+
+      bgAudio.play().catch((err) => {
+        if (err && err.name === "AbortError") {
+          done("stopped");
+          return;
+        }
+        done("error");
+      });
+    });
+  }
+
+  function splitTextForGoogleTTS(text, maxLen = 140) {
+    const clean = String(text || "").trim();
+    if (!clean) return [];
+    if (clean.length <= maxLen) return [clean];
+
+    const parts = clean.match(/[^.?!,\n]+[.?!,\n]*/g) || [clean];
+    const chunks = [];
+    parts.forEach((part) => {
+      const trimmed = part.trim();
+      if (!trimmed) return;
+      if (trimmed.length <= maxLen) {
+        chunks.push(trimmed);
+        return;
+      }
+      const words = trimmed.split(/\s+/);
+      let current = "";
+      words.forEach((w) => {
+        if ((current + " " + w).trim().length > maxLen) {
+          if (current) chunks.push(current);
+          current = w;
+        } else {
+          current = current ? `${current} ${w}` : w;
+        }
+      });
+      if (current) chunks.push(current);
+    });
+    return chunks;
+  }
+
+  function speakWithWebSpeechFallback(text, lang, runId, rate) {
+    return new Promise((resolve) => {
+      if (!handsFreeActive || runId !== handsFreeRunId || !("speechSynthesis" in window)) {
+        resolve(false);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      activeUtterance = utter;
+      utter.lang = lang || "en-US";
+      utter.rate = 0.85 * rate;
+
+      const voice = pickFallbackVoice((lang || "en-US").slice(0, 2));
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang;
+      }
+
+      let finished = false;
+      const safetyMs = Math.max(8000, text.length * 180);
+      const safetyTimer = setTimeout(() => {
+        if (finished) return;
+        finished = true;
+        activeUtterance = null;
+        window.speechSynthesis.cancel();
+        resolve(false);
+      }, safetyMs);
+
+      const done = (ok) => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(safetyTimer);
+        activeUtterance = null;
+        resolve(ok);
+      };
+
+      utter.onend = () => done(true);
+      utter.onerror = () => done(false);
+
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      window.speechSynthesis.speak(utter);
+    });
+  }
+
+  async function playGoogleTTSAudio(text, langGoogle, runId, rate) {
+    if (!handsFreeActive || runId !== handsFreeRunId) {
+      return "stopped";
+    }
+
+    // Throttle requests >= 250ms apart using silent audio so iOS keeps background session alive
+    const elapsed = Date.now() - lastTTSCallTime;
+    if (elapsed < 250) {
+      if (!(await waitMs(250 - elapsed, runId))) return "stopped";
+    }
+    lastTTSCallTime = Date.now();
+
+    const url = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=${langGoogle}&q=${encodeURIComponent(text)}`;
+    const safetyMs = Math.max(10000, text.length * 220);
+    return playSrcOnBgAudio(url, rate, safetyMs, runId);
+  }
+
+  async function speakUtterance(text, lang, runId) {
+    const rate = Number(readRateSelect && readRateSelect.value) || 1;
+    const langGoogle = lang && lang.startsWith("vi") ? "vi" : "en";
+    const chunks = splitTextForGoogleTTS(text, 140);
+
+    for (let i = 0; i < chunks.length; i++) {
+      if (!handsFreeActive || runId !== handsFreeRunId) return false;
+      const chunk = chunks[i];
+      const status = await playGoogleTTSAudio(chunk, langGoogle, runId, rate);
+      if (status === "stopped") return false;
+      if (status !== "ok") {
+        // Fallback to Web Speech API if Google Translate TTS fails
+        await speakWithWebSpeechFallback(chunk, lang, runId, rate);
+      }
+    }
+    return true;
+  }
+
+  // Play silent WAV on bgAudio instead of dead-air setTimeout so iOS Safari doesn't suspend when screen is locked
+  async function waitMs(ms, runId) {
+    if (!handsFreeActive || runId !== handsFreeRunId) return false;
+    const silentSrc = createSilentWavDataUri(ms);
+    const status = await playSrcOnBgAudio(silentSrc, 1, ms + 2500, runId);
+    if (status === "ok") {
+      return handsFreeActive && runId === handsFreeRunId;
+    }
+    if (status === "stopped") return false;
+
+    // Fallback to timer if silent audio fails
+    return new Promise((resolve) => {
+      handsFreeTimer = setTimeout(() => {
+        handsFreeTimer = null;
+        resolve(handsFreeActive && runId === handsFreeRunId);
+      }, ms);
+    });
+  }
+
+  function updateHandsFreeUI(statusText) {
+    handsFreeBtn.classList.toggle("is-playing", handsFreeActive);
+    handsFreeBtn.setAttribute("aria-pressed", String(handsFreeActive));
+    handsFreeBtn.textContent = handsFreeActive ? "⏹ Dừng đọc" : "🔊 Đọc rảnh tay";
+
+    if (handsFreeActive && statusText) {
+      handsFreeStatusEl.textContent = statusText;
+      handsFreeStatusEl.classList.remove("hidden");
+    } else {
+      handsFreeStatusEl.textContent = "";
+      handsFreeStatusEl.classList.add("hidden");
+    }
+  }
+
+  function stopHandsFree() {
+    handsFreeActive = false;
+    handsFreeRunId += 1;
+    activeUtterance = null;
+    stopActiveAudio();
+    if (handsFreeTimer) {
+      clearTimeout(handsFreeTimer);
+      handsFreeTimer = null;
+    }
+    if (handsFreeKeepAlive) {
+      clearInterval(handsFreeKeepAlive);
+      handsFreeKeepAlive = null;
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    updateMediaSession("Aptis Reading Q5", "Đã dừng");
+    updateHandsFreeUI("");
+  }
+
+  async function runHandsFreeLoop(runId, startQueueIdx = 0) {
+    setupMediaSessionHandlers();
+
+    let queueIdx = startQueueIdx;
+    while (handsFreeActive && runId === handsFreeRunId && allTests.length > 0) {
+      const queue = allTests.filter((t) => selectedReadTestIds.has(t.id));
+      if (queue.length === 0) break;
+      if (queueIdx >= queue.length) {
+        queueIdx = 0;
+      }
+      currentQueueIdx = queueIdx;
+
+      const test = queue[queueIdx];
+      const mode = (readModeSelect && readModeSelect.value) || "en";
+      updateHandsFreeUI(`🔊 Đang đọc: ${test.title}`);
+      updateMediaSession(test.title, "Aptis Reading Q5");
+
+      if (mode === "story") {
+        const introText = (test.story && test.story.intro) || `Câu chuyện ${test.title}.`;
+        await speakUtterance(introText, "vi-VN", runId);
+      } else {
+        const enTitle = test.title.replace(/^Đề\s*/i, "Test ").replace(":", ",");
+        await speakUtterance(enTitle, "en-US", runId);
+      }
+
+      if (!(await waitMs(400, runId))) break;
+
+      for (let i = 0; i < test.headings.length; i++) {
+        if (!handsFreeActive || runId !== handsFreeRunId) break;
+        const { en, vi } = normalizeHeading(test.headings[i]);
+        const liveMode = (readModeSelect && readModeSelect.value) || "en";
+        updateHandsFreeUI(`🔊 ${test.title} • Câu ${i + 1}/${test.headings.length}`);
+        updateMediaSession(`Câu ${i + 1}/7: ${en}`, test.title);
+
+        if (liveMode === "story") {
+          const lead = (test.story && test.story.leads && test.story.leads[i]) || `Tiếp theo, số ${i + 1} là:`;
+          await speakUtterance(lead, "vi-VN", runId);
+          if (!handsFreeActive || runId !== handsFreeRunId) break;
+          if (!(await waitMs(120, runId))) break;
+
+          await speakUtterance(en, "en-US", runId);
+          if (!handsFreeActive || runId !== handsFreeRunId) break;
+
+          if (vi) {
+            if (!(await waitMs(150, runId))) break;
+            await speakUtterance(vi, "vi-VN", runId);
+          }
+          if (!(await waitMs(350, runId))) break;
+        } else {
+          await speakUtterance(`${i + 1}. ${en}`, "en-US", runId);
+          if (!handsFreeActive || runId !== handsFreeRunId) break;
+
+          if (liveMode === "en-vi" && vi) {
+            if (!(await waitMs(150, runId))) break;
+            await speakUtterance(vi, "vi-VN", runId);
+          }
+
+          if (!(await waitMs(250, runId))) break;
+        }
+      }
+
+      if (!handsFreeActive || runId !== handsFreeRunId) break;
+      if (!(await waitMs(700, runId))) break;
+
+      if (!repeatOneMode) {
+        queueIdx = (queueIdx + 1) % queue.length;
+      }
+    }
+  }
+
+  function startHandsFree(startIdx = 0) {
+    if (allTests.length === 0) return;
+
+    stopActiveAudio();
+    if (handsFreeTimer) {
+      clearTimeout(handsFreeTimer);
+      handsFreeTimer = null;
+    }
+    if (handsFreeKeepAlive) {
+      clearInterval(handsFreeKeepAlive);
+      handsFreeKeepAlive = null;
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+
+    // Unlock persistent Audio synchronously inside the user tap for iOS Safari background playback
+    try {
+      bgAudio.src = createSilentWavDataUri(100);
+      bgAudio.playbackRate = 1;
+      bgAudio.play().catch(() => {});
+    } catch {
+      // ignore
+    }
+
+    handsFreeActive = true;
+    handsFreeRunId += 1;
+    updateHandsFreeUI("🔊 Đang chuẩn bị giọng đọc...");
+    runHandsFreeLoop(handsFreeRunId, startIdx);
+  }
+
+  function toggleHandsFree() {
+    if (handsFreeActive) {
+      stopHandsFree();
+      return;
+    }
+    startHandsFree(0);
+  }
+
+  function nextHandsFreeTest() {
+    const queue = allTests.filter((t) => selectedReadTestIds.has(t.id));
+    if (queue.length === 0) return;
+    const nextIdx = handsFreeActive ? (currentQueueIdx + 1) % queue.length : 0;
+    startHandsFree(nextIdx);
+  }
+
   // --- Event Listeners ---
   checkBtn.addEventListener("click", checkAnswer);
   shuffleBtn.addEventListener("click", () => {
@@ -748,6 +1264,38 @@
   });
 
   shuffleTestsBtn.addEventListener("click", shuffleTestList);
+  handsFreeBtn.addEventListener("click", toggleHandsFree);
+  repeatOneBtn.addEventListener("click", () => {
+    repeatOneMode = !repeatOneMode;
+    repeatOneBtn.classList.toggle("is-active", repeatOneMode);
+    repeatOneBtn.setAttribute("aria-pressed", String(repeatOneMode));
+    repeatOneBtn.title = repeatOneMode ? "Đang bật: Lặp lại 1 đề" : "Lặp lại đề đang nghe";
+  });
+  nextReadTestBtn.addEventListener("click", nextHandsFreeTest);
+
+  selectAllReadBtn.addEventListener("click", () => {
+    allTests.forEach((t) => selectedReadTestIds.add(t.id));
+    syncReadTestChips();
+    if (handsFreeActive) {
+      stopHandsFree();
+      toggleHandsFree();
+    }
+  });
+
+  readModeSelect.addEventListener("change", () => {
+    if (handsFreeActive) {
+      startHandsFree(currentQueueIdx);
+    }
+  });
+
+  readRateSelect.addEventListener("change", () => {
+    if (handsFreeActive) {
+      stopHandsFree();
+      toggleHandsFree();
+    }
+  });
+
+  window.addEventListener("beforeunload", stopHandsFree);
 
   resetDoneBtn.addEventListener("click", () => {
     doneTests = {};

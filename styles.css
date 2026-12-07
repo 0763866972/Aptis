@@ -300,11 +300,142 @@ button, input, textarea {
   opacity: 0.85;
 }
 
+.sidebar-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hands-free-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.hands-free-btn {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.hands-free-icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.hands-free-icon-btn.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
 .shuffle-tests-btn {
   width: 100%;
-  margin-top: 10px;
   padding: 9px 12px;
   font-size: 13px;
+}
+
+.hands-free-config {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.hands-free-config-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.read-test-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.read-chip {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: default;
+  transition: all 0.14s ease;
+}
+
+.read-chip:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.read-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.hands-free-speed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hands-free-speed select {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  outline: none;
+}
+
+.hands-free-speed select:focus {
+  border-color: var(--primary);
+}
+
+.hands-free-btn.is-playing {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.hands-free-status {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .test-done-badge {

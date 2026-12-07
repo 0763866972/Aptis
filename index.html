@@ -53,7 +53,40 @@
             <button id="resetDoneBtn" class="link-btn" type="button" title="Xóa hết dấu tick đã làm">Xóa tick</button>
           </div>
           <div id="testList" class="test-list"></div>
-          <button id="shuffleTestsBtn" class="btn btn-secondary shuffle-tests-btn" type="button" title="Xáo trộn thứ tự các đề">↻ Xáo trộn đề</button>
+          <div class="sidebar-btn-row">
+            <button id="shuffleTestsBtn" class="btn btn-secondary shuffle-tests-btn" type="button" title="Xáo trộn thứ tự các đề">↻ Xáo trộn đề</button>
+            <div class="hands-free-config">
+              <div class="hands-free-config-head">
+                <span>Chọn đề đọc:</span>
+                <button id="selectAllReadBtn" class="link-btn" type="button">Tất cả</button>
+              </div>
+              <div id="readTestChips" class="read-test-chips"></div>
+              <div class="hands-free-speed">
+                <span>Chế độ:</span>
+                <select id="readModeSelect" aria-label="Chế độ đọc">
+                  <option value="en" selected>Chỉ tiếng Anh</option>
+                  <option value="en-vi">Anh → Việt</option>
+                  <option value="story">Kể chuyện (Dễ nhớ)</option>
+                </select>
+              </div>
+              <div class="hands-free-speed">
+                <span>Tốc độ:</span>
+                <select id="readRateSelect" aria-label="Tốc độ đọc">
+                  <option value="0.75">0.75x (Chậm)</option>
+                  <option value="0.9">0.9x</option>
+                  <option value="1" selected>1.0x (Chuẩn)</option>
+                  <option value="1.2">1.2x (Nhanh)</option>
+                  <option value="1.4">1.4x (Rất nhanh)</option>
+                </select>
+              </div>
+            </div>
+            <div class="hands-free-controls">
+              <button id="handsFreeBtn" class="btn btn-secondary hands-free-btn" type="button" aria-pressed="false" title="Đọc lần lượt các đề đã chọn, hết tự lặp lại">🔊 Đọc rảnh tay</button>
+              <button id="repeatOneBtn" class="btn btn-secondary hands-free-icon-btn" type="button" aria-pressed="false" title="Lặp lại đề đang nghe" aria-label="Lặp lại đề đang nghe">🔂</button>
+              <button id="nextReadTestBtn" class="btn btn-secondary hands-free-icon-btn" type="button" title="Chuyển sang đề tiếp theo" aria-label="Chuyển sang đề tiếp theo">⏭</button>
+            </div>
+          </div>
+          <div id="handsFreeStatus" class="hands-free-status hidden" aria-live="polite"></div>
         </section>
       </aside>
 

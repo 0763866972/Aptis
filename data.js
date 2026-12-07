@@ -49,6 +49,18 @@ window.APTIS_DATA = {
           }
         ]
       },
+      story: {
+        intro: "Câu chuyện đề 1 về leo núi.",
+        leads: [
+          "Đầu tiên, ngày xưa leo núi để ngắm cảnh, nay người ta đã đổi cách nhìn, nên số 1 là:",
+          "Từ cách nhìn mới đó, chinh phục đỉnh núi mang lại niềm tự hào, nên số 2 là:",
+          "Có thành tựu xong, người ta liền chụp ảnh đăng mạng khoe khắp nơi, nên số 3 là:",
+          "Vì mải khoe quá nên mục tiêu bị lệch, chỉ lo sống ảo, dẫn tới số 4 là:",
+          "Chính từ ưu tiên sai đó mới phơi bày cảnh kẹt cứng mệt mỏi, nên số 5 là:",
+          "Trước thực trạng đáng lo đó, mọi người phải đổi hướng bảo vệ môi trường, nên số 6 là:",
+          "Cuối cùng, bỏ thói phô trương để tìm lại bình yên bên thiên nhiên, số 7 kết bài là:"
+        ]
+      },
       headings: [
         {
           en: "Our changing perceptions toward mountain",
@@ -123,6 +135,18 @@ window.APTIS_DATA = {
             cue: "Các giải pháp thay thế đáng cân nhắc",
             tip: "Kết bài luôn đưa lối ra: thay vì ép 4 ngày, hãy chọn 'Alternative solutions' (làm việc linh hoạt, từ xa...)."
           }
+        ]
+      },
+      story: {
+        intro: "Câu chuyện đề 2 về tuần làm việc 4 ngày.",
+        leads: [
+          "Mở đầu, lịch làm việc 5 ngày truyền thống nay không còn hợp thời nữa, nên số 1 là:",
+          "Khi chuyển sang làm 4 ngày, điều thấy rõ đầu tiên là mặt tốt cho người đi làm, số 2 là:",
+          "Nhưng nhìn sang phía công ty, giảm giờ làm lại dễ gây thiệt hại tiền bạc, nên số 3 là:",
+          "Quay lại phía nhân viên, dồn việc vào ít ngày cũng tạo áp lực bất ngờ, nên số 4 là:",
+          "Không chỉ vậy, đổi cả lịch sinh hoạt xã hội là điều rất nan giải, nên số 5 là:",
+          "Hơn nữa, nhiều ngành như y tế hay giáo dục không thể nghỉ theo, nên số 6 là:",
+          "Vì thế kết bài đưa ra lối đi linh hoạt hơn thay vì ép 4 ngày, số 7 là:"
         ]
       },
       headings: [
@@ -201,6 +225,18 @@ window.APTIS_DATA = {
           }
         ]
       },
+      story: {
+        intro: "Câu chuyện đề 3 về các nữ nhà toán học.",
+        leads: [
+          "Mở bài, khi phụ nữ đạt giải toán lớn, truyền thông lại chỉ soi giới tính, nên số 1 là:",
+          "Nhìn lại lịch sử, chúng ta cần tôn vinh người phụ nữ mở đường đầu tiên, nên số 2 là:",
+          "Thế nhưng ở thế kỷ 19, phụ nữ thi điểm cao nhất vẫn bị gạt ra ngoài, nên số 3 là:",
+          "Dù bị đối xử bất công, nhiều nữ nhà toán học vẫn bền bỉ suốt hơn 60 năm, nên số 4 là:",
+          "Dù giỏi như vậy, cách gọi nữ thiên tài lại vô tình tạo định kiến là chuyện hiếm, số 5 là:",
+          "Nhận ra sự mất cân bằng đó, các tổ chức bắt đầu có chính sách hỗ trợ phụ nữ, số 6 là:",
+          "Kết bài khẳng định khoa học cần đa dạng tiếng nói chứ không thể toàn nam, số 7 là:"
+        ]
+      },
       headings: [
         {
           en: "Gender obscures achievements",
@@ -275,6 +311,18 @@ window.APTIS_DATA = {
             cue: "Phát triển cảm giác hạnh phúc",
             tip: "Kết bài trọn vẹn nhất: tất cả hội tụ thành sức khỏe tinh thần & hạnh phúc ('well-being')."
           }
+        ]
+      },
+      story: {
+        intro: "Câu chuyện đề 4 về lợi ích của âm nhạc.",
+        leads: [
+          "Đi từ bên ngoài vào trong, chơi nhạc cụ trước hết là vận động tay chân, nên số 1 là:",
+          "Từ đôi tay lên tới não bộ, ghi nhớ bản nhạc giúp đầu óc nhạy bén hơn, nên số 2 là:",
+          "Khi đã biết chơi, bạn tham gia ban nhạc để giao lưu kết bạn, nên số 3 là:",
+          "Nhưng muốn chơi giỏi lâu dài thì phải tập đều đặn hằng ngày, nên số 4 là:",
+          "Khi kỹ năng đã vững, âm nhạc trở thành nơi giải tỏa tâm sự của chính mình, số 5 là:",
+          "Hiểu được cảm xúc của bản thân rồi thì bạn cũng dễ đồng cảm với người khác, số 6 là:",
+          "Cuối cùng, tất cả hội tụ giúp tinh thần bình an và hạnh phúc hơn, số 7 kết bài là:"
         ]
       },
       headings: [
