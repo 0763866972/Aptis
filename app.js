@@ -934,10 +934,23 @@
 
       bgAudio.onended = () => done("ok");
       bgAudio.onerror = () => done("error");
+      bgAudio.onloadedmetadata = () => {
+        try {
+          bgAudio.playbackRate = rate;
+        } catch {
+          // ignore
+        }
+      };
       bgAudio.src = src;
       bgAudio.playbackRate = rate;
 
-      bgAudio.play().catch((err) => {
+      bgAudio.play().then(() => {
+        try {
+          bgAudio.playbackRate = rate;
+        } catch {
+          // ignore
+        }
+      }).catch((err) => {
         if (err && err.name === "AbortError") {
           done("stopped");
           return;
@@ -1197,19 +1210,43 @@
       window.speechSynthesis.cancel();
     }
 
-    // Unlock persistent Audio synchronously inside the user tap for iOS Safari background playback
-    try {
-      bgAudio.src = createSilentWavDataUri(100);
-      bgAudio.playbackRate = 1;
-      bgAudio.play().catch(() => {});
-    } catch {
-      // ignore
-    }
-
     handsFreeActive = true;
     handsFreeRunId += 1;
+    const runId = handsFreeRunId;
     updateHandsFreeUI("🔊 Đang chuẩn bị giọng đọc...");
-    runHandsFreeLoop(handsFreeRunId, startIdx);
+
+    // Unlock Web Speech fallback on iOS inside user gesture
+    if ("speechSynthesis" in window) {
+      try {
+        const unlockMsg = new SpeechSynthesisUtterance("");
+        unlockMsg.volume = 0;
+        window.speechSynthesis.speak(unlockMsg);
+      } catch {
+        // ignore
+      }
+    }
+
+    // Unlock persistent Audio synchronously inside the user tap, then start loop after play resolves
+    const launch = () => {
+      if (handsFreeActive && runId === handsFreeRunId) {
+        runHandsFreeLoop(runId, startIdx);
+      }
+    };
+
+    try {
+      bgAudio.onended = null;
+      bgAudio.onerror = null;
+      bgAudio.src = createSilentWavDataUri(80);
+      bgAudio.playbackRate = 1;
+      const p = bgAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(launch).catch(launch);
+      } else {
+        launch();
+      }
+    } catch {
+      launch();
+    }
   }
 
   function toggleHandsFree() {
